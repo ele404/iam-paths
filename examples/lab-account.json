@@ -1,0 +1,565 @@
+{
+  "UserDetailList": [
+    {
+      "Path": "/",
+      "UserName": "alice",
+      "Arn": "arn:aws:iam::123456789012:user/alice",
+      "GroupList": [],
+      "UserPolicyList": [],
+      "AttachedManagedPolicies": [
+        {
+          "PolicyName": "AdministratorAccess",
+          "PolicyArn": "arn:aws:iam::aws:policy/AdministratorAccess"
+        }
+      ]
+    },
+    {
+      "Path": "/",
+      "UserName": "dev-bob",
+      "Arn": "arn:aws:iam::123456789012:user/dev-bob",
+      "GroupList": [],
+      "UserPolicyList": [
+        {
+          "PolicyName": "deploy",
+          "PolicyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": "iam:PassRole",
+                "Resource": "arn:aws:iam::123456789012:role/lambda-deployer"
+              },
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "lambda:CreateFunction",
+                  "lambda:InvokeFunction",
+                  "lambda:GetFunction"
+                ],
+                "Resource": "*"
+              }
+            ]
+          }
+        }
+      ],
+      "AttachedManagedPolicies": []
+    },
+    {
+      "Path": "/",
+      "UserName": "intern-carol",
+      "Arn": "arn:aws:iam::123456789012:user/intern-carol",
+      "GroupList": [
+        "developers"
+      ],
+      "UserPolicyList": [
+        {
+          "PolicyName": "policy-maintenance",
+          "PolicyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "iam:ListPolicyVersions",
+                  "iam:SetDefaultPolicyVersion"
+                ],
+                "Resource": "arn:aws:iam::123456789012:policy/dev-tools"
+              }
+            ]
+          }
+        }
+      ],
+      "AttachedManagedPolicies": []
+    },
+    {
+      "Path": "/",
+      "UserName": "support-dan",
+      "Arn": "arn:aws:iam::123456789012:user/support-dan",
+      "GroupList": [],
+      "UserPolicyList": [
+        {
+          "PolicyName": "helpdesk-keys",
+          "PolicyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "iam:CreateAccessKey",
+                  "iam:ListAccessKeys"
+                ],
+                "Resource": "arn:aws:iam::123456789012:user/*"
+              }
+            ]
+          }
+        }
+      ],
+      "AttachedManagedPolicies": []
+    },
+    {
+      "Path": "/",
+      "UserName": "auditor-erin",
+      "Arn": "arn:aws:iam::123456789012:user/auditor-erin",
+      "GroupList": [],
+      "UserPolicyList": [
+        {
+          "PolicyName": "read-only",
+          "PolicyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "iam:Get*",
+                  "iam:List*",
+                  "s3:GetBucketPolicy",
+                  "cloudtrail:Describe*"
+                ],
+                "Resource": "*"
+              }
+            ]
+          }
+        }
+      ],
+      "AttachedManagedPolicies": []
+    },
+    {
+      "Path": "/",
+      "UserName": "ops-frank",
+      "Arn": "arn:aws:iam::123456789012:user/ops-frank",
+      "GroupList": [],
+      "UserPolicyList": [
+        {
+          "PolicyName": "self-service",
+          "PolicyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": "iam:PutUserPolicy",
+                "Resource": "arn:aws:iam::123456789012:user/${aws:username}"
+              },
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "ec2:*",
+                  "s3:*"
+                ],
+                "Resource": "*"
+              }
+            ]
+          }
+        }
+      ],
+      "AttachedManagedPolicies": [],
+      "PermissionsBoundary": {
+        "PermissionsBoundaryType": "Policy",
+        "PermissionsBoundaryArn": "arn:aws:iam::123456789012:policy/ops-boundary"
+      }
+    },
+    {
+      "Path": "/",
+      "UserName": "build-gina",
+      "Arn": "arn:aws:iam::123456789012:user/build-gina",
+      "GroupList": [],
+      "UserPolicyList": [
+        {
+          "PolicyName": "trust-maintenance",
+          "PolicyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": "iam:UpdateAssumeRolePolicy",
+                "Resource": "arn:aws:iam::123456789012:role/break-glass"
+              }
+            ]
+          }
+        }
+      ],
+      "AttachedManagedPolicies": []
+    },
+    {
+      "Path": "/",
+      "UserName": "hannah",
+      "Arn": "arn:aws:iam::123456789012:user/hannah",
+      "GroupList": [],
+      "UserPolicyList": [],
+      "AttachedManagedPolicies": []
+    },
+    {
+      "Path": "/",
+      "UserName": "qa-ivan",
+      "Arn": "arn:aws:iam::123456789012:user/qa-ivan",
+      "GroupList": [],
+      "UserPolicyList": [
+        {
+          "PolicyName": "test-functions",
+          "PolicyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": "iam:PassRole",
+                "Resource": "arn:aws:iam::123456789012:role/lambda-deployer",
+                "Condition": {
+                  "StringEquals": {
+                    "iam:PassedToService": "lambda.amazonaws.com"
+                  }
+                }
+              },
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "lambda:CreateFunction",
+                  "lambda:CreateEventSourceMapping"
+                ],
+                "Resource": "*"
+              }
+            ]
+          }
+        }
+      ],
+      "AttachedManagedPolicies": []
+    }
+  ],
+  "GroupDetailList": [
+    {
+      "Path": "/",
+      "GroupName": "developers",
+      "Arn": "arn:aws:iam::123456789012:group/developers",
+      "GroupPolicyList": [],
+      "AttachedManagedPolicies": [
+        {
+          "PolicyName": "dev-tools",
+          "PolicyArn": "arn:aws:iam::123456789012:policy/dev-tools"
+        }
+      ]
+    }
+  ],
+  "RoleDetailList": [
+    {
+      "Path": "/",
+      "RoleName": "lambda-deployer",
+      "Arn": "arn:aws:iam::123456789012:role/lambda-deployer",
+      "AssumeRolePolicyDocument": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Principal": {
+              "Service": "lambda.amazonaws.com"
+            },
+            "Action": "sts:AssumeRole"
+          }
+        ]
+      },
+      "RolePolicyList": [],
+      "AttachedManagedPolicies": [
+        {
+          "PolicyName": "AdministratorAccess",
+          "PolicyArn": "arn:aws:iam::aws:policy/AdministratorAccess"
+        }
+      ],
+      "InstanceProfileList": []
+    },
+    {
+      "Path": "/",
+      "RoleName": "break-glass",
+      "Arn": "arn:aws:iam::123456789012:role/break-glass",
+      "AssumeRolePolicyDocument": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Principal": {
+              "AWS": "arn:aws:iam::123456789012:user/alice"
+            },
+            "Action": "sts:AssumeRole"
+          }
+        ]
+      },
+      "RolePolicyList": [],
+      "AttachedManagedPolicies": [
+        {
+          "PolicyName": "AdministratorAccess",
+          "PolicyArn": "arn:aws:iam::aws:policy/AdministratorAccess"
+        }
+      ],
+      "InstanceProfileList": []
+    },
+    {
+      "Path": "/",
+      "RoleName": "ci-runner",
+      "Arn": "arn:aws:iam::123456789012:role/ci-runner",
+      "AssumeRolePolicyDocument": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Principal": {
+              "Service": "ec2.amazonaws.com"
+            },
+            "Action": "sts:AssumeRole"
+          }
+        ]
+      },
+      "RolePolicyList": [
+        {
+          "PolicyName": "self-update",
+          "PolicyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "iam:PutRolePolicy",
+                  "iam:GetRolePolicy"
+                ],
+                "Resource": "arn:aws:iam::123456789012:role/ci-runner"
+              },
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "s3:GetObject",
+                  "s3:PutObject"
+                ],
+                "Resource": "arn:aws:s3:::example-artifacts/*"
+              }
+            ]
+          }
+        }
+      ],
+      "AttachedManagedPolicies": [],
+      "InstanceProfileList": [
+        {
+          "InstanceProfileName": "ci-runner",
+          "Path": "/",
+          "Arn": "arn:aws:iam::123456789012:instance-profile/ci-runner"
+        }
+      ]
+    },
+    {
+      "Path": "/",
+      "RoleName": "helpdesk",
+      "Arn": "arn:aws:iam::123456789012:role/helpdesk",
+      "AssumeRolePolicyDocument": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Principal": {
+              "AWS": "arn:aws:iam::123456789012:user/hannah"
+            },
+            "Action": "sts:AssumeRole"
+          }
+        ]
+      },
+      "RolePolicyList": [
+        {
+          "PolicyName": "password-resets",
+          "PolicyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "iam:CreateLoginProfile",
+                  "iam:UpdateLoginProfile"
+                ],
+                "Resource": "arn:aws:iam::123456789012:user/dev-bob"
+              }
+            ]
+          }
+        }
+      ],
+      "AttachedManagedPolicies": [],
+      "InstanceProfileList": []
+    },
+    {
+      "Path": "/",
+      "RoleName": "legacy-partner",
+      "Arn": "arn:aws:iam::123456789012:role/legacy-partner",
+      "AssumeRolePolicyDocument": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Principal": {
+              "AWS": "*"
+            },
+            "Action": "sts:AssumeRole"
+          }
+        ]
+      },
+      "RolePolicyList": [
+        {
+          "PolicyName": "reports",
+          "PolicyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": "s3:GetObject",
+                "Resource": "arn:aws:s3:::example-reports/*"
+              }
+            ]
+          }
+        }
+      ],
+      "AttachedManagedPolicies": [],
+      "InstanceProfileList": []
+    },
+    {
+      "Path": "/",
+      "RoleName": "vendor-readonly",
+      "Arn": "arn:aws:iam::123456789012:role/vendor-readonly",
+      "AssumeRolePolicyDocument": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Principal": {
+              "AWS": "arn:aws:iam::999988887777:root"
+            },
+            "Action": "sts:AssumeRole",
+            "Condition": {
+              "StringEquals": {
+                "sts:ExternalId": "example-external-id"
+              }
+            }
+          }
+        ]
+      },
+      "RolePolicyList": [],
+      "AttachedManagedPolicies": [
+        {
+          "PolicyName": "ReadOnlyAccess",
+          "PolicyArn": "arn:aws:iam::aws:policy/ReadOnlyAccess"
+        }
+      ],
+      "InstanceProfileList": []
+    }
+  ],
+  "Policies": [
+    {
+      "PolicyName": "AdministratorAccess",
+      "Arn": "arn:aws:iam::aws:policy/AdministratorAccess",
+      "Path": "/",
+      "DefaultVersionId": "v1",
+      "IsAttachable": true,
+      "PolicyVersionList": [
+        {
+          "Document": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": "*",
+                "Resource": "*"
+              }
+            ]
+          },
+          "VersionId": "v1",
+          "IsDefaultVersion": true
+        }
+      ]
+    },
+    {
+      "PolicyName": "ReadOnlyAccess",
+      "Arn": "arn:aws:iam::aws:policy/ReadOnlyAccess",
+      "Path": "/",
+      "DefaultVersionId": "v1",
+      "IsAttachable": true,
+      "PolicyVersionList": [
+        {
+          "Document": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "s3:Get*",
+                  "s3:List*",
+                  "ec2:Describe*",
+                  "iam:Get*",
+                  "iam:List*"
+                ],
+                "Resource": "*"
+              }
+            ]
+          },
+          "VersionId": "v1",
+          "IsDefaultVersion": true
+        }
+      ]
+    },
+    {
+      "PolicyName": "dev-tools",
+      "Arn": "arn:aws:iam::123456789012:policy/dev-tools",
+      "Path": "/",
+      "DefaultVersionId": "v2",
+      "IsAttachable": true,
+      "PolicyVersionList": [
+        {
+          "Document": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": "*",
+                "Resource": "*"
+              }
+            ]
+          },
+          "VersionId": "v1",
+          "IsDefaultVersion": false
+        },
+        {
+          "Document": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "s3:GetObject",
+                  "logs:GetLogEvents",
+                  "cloudwatch:GetMetricData"
+                ],
+                "Resource": "*"
+              }
+            ]
+          },
+          "VersionId": "v2",
+          "IsDefaultVersion": true
+        }
+      ]
+    },
+    {
+      "PolicyName": "ops-boundary",
+      "Arn": "arn:aws:iam::123456789012:policy/ops-boundary",
+      "Path": "/",
+      "DefaultVersionId": "v1",
+      "IsAttachable": true,
+      "PolicyVersionList": [
+        {
+          "Document": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "ec2:*",
+                  "s3:*"
+                ],
+                "Resource": "*"
+              }
+            ]
+          },
+          "VersionId": "v1",
+          "IsDefaultVersion": true
+        }
+      ]
+    }
+  ]
+}

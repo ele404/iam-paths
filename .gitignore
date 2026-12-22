@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# dati IAM e report di account veri: sono la mappa di chi puo' prendere l'account
+/*.json
+/report*.md
+auth*.json
+*authorization-details*.json
+
+# editor / sistema
+.vscode/
+.idea/
+.DS_Store

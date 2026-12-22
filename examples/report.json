@@ -1,0 +1,297 @@
+{
+  "tool": "iam-paths",
+  "version": "0.1.0",
+  "account": "123456789012",
+  "counts": {
+    "users": 9,
+    "roles": 6,
+    "groups": 1,
+    "admins": 3,
+    "can_become_admin": 8
+  },
+  "admins": [
+    {
+      "principal": "role/break-glass",
+      "arn": "arn:aws:iam::123456789012:role/break-glass",
+      "granted_by": "managed policy 'AdministratorAccess'"
+    },
+    {
+      "principal": "role/lambda-deployer",
+      "arn": "arn:aws:iam::123456789012:role/lambda-deployer",
+      "granted_by": "managed policy 'AdministratorAccess'"
+    },
+    {
+      "principal": "user/alice",
+      "arn": "arn:aws:iam::123456789012:user/alice",
+      "granted_by": "managed policy 'AdministratorAccess'"
+    }
+  ],
+  "paths": [
+    {
+      "principal": "role/ci-runner",
+      "arn": "arn:aws:iam::123456789012:role/ci-runner",
+      "conditional": false,
+      "steps": [
+        {
+          "technique": "IP01",
+          "name": "inline-policy-on-self",
+          "description": "Writes an inline policy with every permission on itself",
+          "from": "role/ci-runner",
+          "to": "admin",
+          "to_is_admin": true,
+          "actions": [
+            "iam:PutRolePolicy"
+          ],
+          "resource": "arn:aws:iam::123456789012:role/ci-runner",
+          "conditional": false,
+          "granted_by": [
+            "inline policy 'self-update' of role/ci-runner"
+          ],
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "principal": "role/helpdesk",
+      "arn": "arn:aws:iam::123456789012:role/helpdesk",
+      "conditional": false,
+      "steps": [
+        {
+          "technique": "IP08",
+          "name": "password-of-user",
+          "description": "Sets the console password of another user",
+          "from": "role/helpdesk",
+          "to": "user/dev-bob",
+          "to_is_admin": false,
+          "actions": [
+            "iam:CreateLoginProfile"
+          ],
+          "resource": "arn:aws:iam::123456789012:user/dev-bob",
+          "conditional": false,
+          "granted_by": [
+            "inline policy 'password-resets' of role/helpdesk"
+          ],
+          "detail": ""
+        },
+        {
+          "technique": "IP12",
+          "name": "passrole-lambda",
+          "description": "Creates a Lambda function that runs as the role, and triggers it",
+          "from": "user/dev-bob",
+          "to": "role/lambda-deployer",
+          "to_is_admin": true,
+          "actions": [
+            "iam:PassRole",
+            "lambda:CreateFunction",
+            "lambda:InvokeFunction"
+          ],
+          "resource": "arn:aws:iam::123456789012:role/lambda-deployer",
+          "conditional": false,
+          "granted_by": [
+            "inline policy 'deploy' of user/dev-bob"
+          ],
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "principal": "user/build-gina",
+      "arn": "arn:aws:iam::123456789012:user/build-gina",
+      "conditional": false,
+      "steps": [
+        {
+          "technique": "IP10",
+          "name": "rewrite-trust-policy",
+          "description": "Rewrites a role's trust policy to trust itself, then assumes it",
+          "from": "user/build-gina",
+          "to": "role/break-glass",
+          "to_is_admin": true,
+          "actions": [
+            "iam:UpdateAssumeRolePolicy"
+          ],
+          "resource": "arn:aws:iam::123456789012:role/break-glass",
+          "conditional": false,
+          "granted_by": [
+            "inline policy 'trust-maintenance' of user/build-gina"
+          ],
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "principal": "user/dev-bob",
+      "arn": "arn:aws:iam::123456789012:user/dev-bob",
+      "conditional": false,
+      "steps": [
+        {
+          "technique": "IP12",
+          "name": "passrole-lambda",
+          "description": "Creates a Lambda function that runs as the role, and triggers it",
+          "from": "user/dev-bob",
+          "to": "role/lambda-deployer",
+          "to_is_admin": true,
+          "actions": [
+            "iam:PassRole",
+            "lambda:CreateFunction",
+            "lambda:InvokeFunction"
+          ],
+          "resource": "arn:aws:iam::123456789012:role/lambda-deployer",
+          "conditional": false,
+          "granted_by": [
+            "inline policy 'deploy' of user/dev-bob"
+          ],
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "principal": "user/hannah",
+      "arn": "arn:aws:iam::123456789012:user/hannah",
+      "conditional": false,
+      "steps": [
+        {
+          "technique": "IP09",
+          "name": "assume-role",
+          "description": "Assumes a role that trusts it",
+          "from": "user/hannah",
+          "to": "role/helpdesk",
+          "to_is_admin": false,
+          "actions": [
+            "sts:AssumeRole"
+          ],
+          "resource": "arn:aws:iam::123456789012:role/helpdesk",
+          "conditional": false,
+          "granted_by": [
+            "trust policy of role/helpdesk"
+          ],
+          "detail": ""
+        },
+        {
+          "technique": "IP08",
+          "name": "password-of-user",
+          "description": "Sets the console password of another user",
+          "from": "role/helpdesk",
+          "to": "user/dev-bob",
+          "to_is_admin": false,
+          "actions": [
+            "iam:CreateLoginProfile"
+          ],
+          "resource": "arn:aws:iam::123456789012:user/dev-bob",
+          "conditional": false,
+          "granted_by": [
+            "inline policy 'password-resets' of role/helpdesk"
+          ],
+          "detail": ""
+        },
+        {
+          "technique": "IP12",
+          "name": "passrole-lambda",
+          "description": "Creates a Lambda function that runs as the role, and triggers it",
+          "from": "user/dev-bob",
+          "to": "role/lambda-deployer",
+          "to_is_admin": true,
+          "actions": [
+            "iam:PassRole",
+            "lambda:CreateFunction",
+            "lambda:InvokeFunction"
+          ],
+          "resource": "arn:aws:iam::123456789012:role/lambda-deployer",
+          "conditional": false,
+          "granted_by": [
+            "inline policy 'deploy' of user/dev-bob"
+          ],
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "principal": "user/intern-carol",
+      "arn": "arn:aws:iam::123456789012:user/intern-carol",
+      "conditional": false,
+      "steps": [
+        {
+          "technique": "IP06",
+          "name": "old-policy-version",
+          "description": "Switches a policy attached to it back to an older, broader version",
+          "from": "user/intern-carol",
+          "to": "admin",
+          "to_is_admin": true,
+          "actions": [
+            "iam:SetDefaultPolicyVersion"
+          ],
+          "resource": "arn:aws:iam::123456789012:policy/dev-tools",
+          "conditional": false,
+          "granted_by": [
+            "inline policy 'policy-maintenance' of user/intern-carol"
+          ],
+          "detail": "Policy: dev-tools, version v1 grants every permission."
+        }
+      ]
+    },
+    {
+      "principal": "user/qa-ivan",
+      "arn": "arn:aws:iam::123456789012:user/qa-ivan",
+      "conditional": true,
+      "steps": [
+        {
+          "technique": "IP12",
+          "name": "passrole-lambda",
+          "description": "Creates a Lambda function that runs as the role, and triggers it",
+          "from": "user/qa-ivan",
+          "to": "role/lambda-deployer",
+          "to_is_admin": true,
+          "actions": [
+            "iam:PassRole",
+            "lambda:CreateFunction",
+            "lambda:CreateEventSourceMapping"
+          ],
+          "resource": "arn:aws:iam::123456789012:role/lambda-deployer",
+          "conditional": true,
+          "granted_by": [
+            "inline policy 'test-functions' of user/qa-ivan"
+          ],
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "principal": "user/support-dan",
+      "arn": "arn:aws:iam::123456789012:user/support-dan",
+      "conditional": false,
+      "steps": [
+        {
+          "technique": "IP07",
+          "name": "access-key-of-user",
+          "description": "Creates an access key for another user and acts as that user",
+          "from": "user/support-dan",
+          "to": "user/alice",
+          "to_is_admin": true,
+          "actions": [
+            "iam:CreateAccessKey"
+          ],
+          "resource": "arn:aws:iam::123456789012:user/alice",
+          "conditional": false,
+          "granted_by": [
+            "inline policy 'helpdesk-keys' of user/support-dan"
+          ],
+          "detail": ""
+        }
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "severity": "critical",
+      "principal": "role/legacy-partner",
+      "title": "Role can be assumed by any AWS account",
+      "detail": "The trust policy allows Principal \"*\" with no condition: anyone with an AWS account can use this role."
+    },
+    {
+      "severity": "info",
+      "principal": "role/vendor-readonly",
+      "title": "Role trusted by another AWS account",
+      "detail": "Account 999988887777 can assume this role (with conditions)."
+    }
+  ],
+  "warnings": []
+}

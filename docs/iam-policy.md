@@ -20,4 +20,4 @@ The AWS managed policies `SecurityAudit` and `ReadOnlyAccess` include it. The AW
 
 ## The data is sensitive
 
-The output describes every user, role and policy of the account: who can do what. It contains no passwords or keys, but it is exactly the map an attacker would want. Keep files saved with `--save-input` and the reports out of git (the `.gitignore` of this repository ignores them in the repository folder), and delete them when you are done.
+The output describes every user, role and policy of the account: who can do what. It contains no passwords or keys, but it is exactly the map an attacker would want. Keep files saved with `--save-input` and the reports out of git: save them outside this checkout (`--save-input ~/audits/auth.json`) and delete them when you are done. The `.gitignore` of this repository ignores JSON files and `report*.md` in any folder except the fictional ones in `examples/`, as a safety net.

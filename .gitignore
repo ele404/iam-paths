@@ -5,10 +5,13 @@ __pycache__/
 venv/
 
 # dati IAM e report di account veri: sono la mappa di chi puo' prendere l'account
-/*.json
-/report*.md
-auth*.json
-*authorization-details*.json
+# (in qualunque cartella, tranne gli esempi inventati)
+*.json
+report*.md
+!/examples/lab-account.json
+!/examples/report.json
+!/examples/report.md
+/private/
 
 # editor / sistema
 .vscode/
